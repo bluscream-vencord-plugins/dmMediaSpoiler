@@ -55,8 +55,8 @@ export function startPipewireWatcher(getUrl: () => string, onStateChange: (strea
         const abort = fetchAbort = new AbortController();
         try {
             const res = await fetch(baseUrl() + PATTERNS.pipewire.statusPath, { cache: "no-store", signal: abort.signal });
-            if (!res.ok) return false;
-            return readStreaming(await res.json()) ?? false;
+            // An error status or an answer without the flag tells nothing, so it counts as a lost connection, not as "not streaming".
+            return res.ok ? readStreaming(await res.json()) : null;
         } catch (err) {
             if (!abort.signal.aborted) logger.debug("PipeWire helper not reachable", err);
             return null;

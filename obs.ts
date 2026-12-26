@@ -145,8 +145,10 @@ export function startObsWatcher(options: ObsWatcherOptions, onStateChange: (acti
             const message = parseMessage(event.data);
             if (message) onMessage(socket, message).catch(err => logger.warn("Handling an OBS message failed", err));
         };
-        socket.onclose = () => {
-            if (ws === socket) connectionLost();
+        socket.onclose = event => {
+            if (ws !== socket) return;
+            if (event.code === PATTERNS.obs.authFailedCode) logger.warn("OBS rejected the WebSocket password. Check it in the plugin settings.");
+            connectionLost();
         };
         socket.onerror = () => {
             if (ws !== socket) return;

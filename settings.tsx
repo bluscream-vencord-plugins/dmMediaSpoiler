@@ -42,8 +42,10 @@ const DEFAULT_CONCEAL: Record<ConcealType, boolean> = {
     emojis: false,
 };
 
+const CONCEAL_KEYS: ["conceal"] = ["conceal"];
+
 function ConcealCheckbox({ type }: { type: ConcealType; }) {
-    const { conceal } = settings.use(["conceal"]);
+    const { conceal } = settings.use(CONCEAL_KEYS);
 
     return (
         <Checkbox
@@ -131,6 +133,7 @@ export const settings = definePluginSettings({
         type: OptionType.STRING,
         description: "OBS WebSocket password. Leave it empty when authentication is off in OBS's WebSocket Server Settings.",
         default: "",
+        componentProps: { type: "password" },
         onChange: onChange("obsPassword"),
     },
     obsIncludeRecording: {

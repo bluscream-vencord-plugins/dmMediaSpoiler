@@ -48,6 +48,8 @@ export const PATTERNS = {
         /** obs-websocket v5 opcodes. */
         op: { hello: 0, identify: 1, identified: 2, event: 5, request: 6, requestResponse: 7 },
         rpcVersion: 1,
+        /** WebSocketCloseCode.AuthenticationFailed, also sent when a password is needed but none was given. */
+        authFailedCode: 4009,
         /** EventSubscription.General (1) | EventSubscription.Outputs (1 << 6). */
         eventSubscriptions: 1 | 1 << 6,
         /** Request type, its request id and the matching state-changed event, per output. */
